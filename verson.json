@@ -1,0 +1,7 @@
+{
+  "sdk_version": "1.0.0",
+  "api_version": "1.0.0",
+  "chip": "esp32c6",
+  "esp_idf": "5.5.4",
+  "simulation_enabled": false
+}

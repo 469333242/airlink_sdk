@@ -21,6 +21,7 @@ extern "C" {
      RC_AIRLINK_API_VERSION_PATCH)
 
 #define RC_AIRLINK_CONTROL_DATA_LEN 13U
+#define RC_AIRLINK_CONTROL_BODY_LEN 11U
 #define RC_AIRLINK_FC_DATA_LEN 22U
 #define RC_AIRLINK_BASE_DATA_MAX_LEN 1000U
 #define RC_AIRLINK_FC_COUNT 5U
@@ -213,12 +214,19 @@ uint32_t rc_airlink_get_capabilities(void);
 esp_err_t rc_airlink_initialize(void);
 
 /*
- * 功能说明：提交最新十三字节RC控制业务数据。
- * 入参说明：data为固定十三字节数组，调用后可立即复用原缓冲区。
+ * 功能说明：提交最新十一字节RC控制正文，SDK自动在前两字节填入小端业务遥控器ID；普通RC使用本机ID，教练RC复用学员ID。
+ * 入参说明：body为固定十一字节正文数组，调用后可立即复用原缓冲区。
  * 返回值说明：内部复制成功返回ESP_OK，否则返回对应错误码。
  */
 esp_err_t rc_airlink_submit_control(
-    const uint8_t data[RC_AIRLINK_CONTROL_DATA_LEN]);
+    const uint8_t body[RC_AIRLINK_CONTROL_BODY_LEN]);
+
+/*
+ * 功能说明：读取本机首次初始化时生成并保存的两字节遥控器ID。
+ * 入参说明：out_rc_id返回遥控器ID，可直接用于界面显示。
+ * 返回值说明：读取成功返回ESP_OK，SDK未初始化或参数为空返回对应错误码。
+ */
+esp_err_t rc_airlink_get_rc_id(uint16_t *out_rc_id);
 
 /*
  * 功能说明：读取一至五位置FC的最新二十二字节数据。
